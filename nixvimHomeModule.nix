@@ -11,8 +11,10 @@ in
 
         package = lib.mkOption {
             type = lib.types.package;
-            default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
-            defaultText = lib.literalExpression "self.packages.\${pkgs.stdenv.hostPlatform.system}.default";
+            # Built from home-manager's `pkgs` rather than this flake's own
+            # package set, so the system's nixpkgs config applies to it.
+            default = self.lib.mkNixvim pkgs;
+            defaultText = lib.literalExpression "frytak-nixvim.lib.mkNixvim pkgs";
             description = "The Nixvim package to use.";
         };
     };
