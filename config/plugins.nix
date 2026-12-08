@@ -12,7 +12,7 @@ let
     mkServer = extra: { enable = true; packageFallback = true; } // extra;
 in
 {
-    extraPackages = [ pkgs.ranger ] ++ lib.optionals pkgs.stdenv.isLinux [
+    extraPackages = [ pkgs.ranger ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
         pkgs.ueberzugpp
         pkgs."poppler-utils"
         pkgs.ffmpeg
